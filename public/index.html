@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a101b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.svg">
+<title>EXPLOSIVE HUNTER AI</title>
+<style>
+:root{--bg:#0a101b;--panel:#111c2b;--panel2:#172538;--line:#26384e;--muted:#91a4ba;--text:#edf4fc;--green:#28d49a;--red:#ff6377;--amber:#f5bb52;--blue:#56a6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#172b43 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 4vw;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.pill{border:1px solid #23684f;color:#7af0c2;background:#102a27;padding:8px 12px;border-radius:30px;font-size:12px}
+main{max-width:1400px;margin:auto;padding:24px 4vw 50px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:clamp(24px,3vw,36px);margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}button,.upload{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px}button.primary{background:var(--green);border-color:var(--green);color:#062016}button:hover,.upload:hover{filter:brightness(1.13)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card{background:linear-gradient(145deg,#152438,#101a28);border:1px solid var(--line);border-radius:15px;padding:17px}.metric{font-size:27px;font-weight:900;margin:9px 0 4px}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+.layout{display:grid;grid-template-columns: minmax(0,1.7fr) minmax(270px,.8fr);gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.controls input,.controls select{background:#0b1522;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px;min-width:130px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:right;color:var(--muted);font-weight:500;padding:12px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid #1d2b3c}tr:last-child td{border-bottom:0}.ticker{font-weight:900;direction:ltr;display:inline-block}.company{font-size:11px;color:var(--muted);margin-top:4px}.score{font-weight:900;color:var(--green)}.tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#16382f;color:#77e8bb;white-space:nowrap}.tag.warn{background:#3a2c16;color:#ffd17a}.tag.bad{background:#3b1d2a;color:#ff9aac}
+.bar{height:7px;border-radius:10px;background:#243449;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1dbb85,#8df1c9)}
+.signal{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.signal:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:7px;background:var(--green)}
+.note{background:#2b2418;border:1px solid #5b4828;color:#f5d18c;padding:12px;border-radius:10px;font-size:12px;line-height:1.7;margin-top:12px}
+.empty{text-align:center;padding:35px;color:var(--muted)}.foot{font-size:11px;color:var(--muted);line-height:1.8;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:22px}main{padding:18px 12px}header{padding:17px 12px}table{font-size:11px}td,th{padding:10px 5px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">EXPLOSIVE <span>HUNTER AI</span></div><div class="sub">US EQUITIES · LIVE SNAPSHOT SCANNER · MANUAL MODE</div></div><div class="pill" id="connection">● بانتظار الاتصال بمزود البيانات</div></header>
+<main>
+<section class="hero"><div><h1>رادار الأسهم الانفجارية</h1><div class="muted">يرتب الأسهم الأمريكية الأقل من 4$ حسب بيانات لقطة السوق المتاحة ومؤشرات الزخم والحجم.</div></div>
+<div class="actions"><label class="upload" for="csv">استيراد CSV للأسعار والمؤشرات</label><input id="csv" type="file" accept=".csv" hidden><button id="live" class="primary">فحص السوق الحقيقي</button><button id="sample">بيانات تجريبية</button><button class="primary" id="export">تصدير النتائج</button></div></section>
+<section class="grid">
+<div class="card"><div class="small">الأسهم المفحوصة</div><div class="metric" id="count">0</div><div class="small">ضمن نطاق السعر المحدد</div></div>
+<div class="card"><div class="small">إشارات قوية ≥ 80</div><div class="metric green" id="strong">0</div><div class="small">تحتاج تحققاً قبل القرار</div></div>
+<div class="card"><div class="small">متوسط التقييم</div><div class="metric" id="avg">—</div><div class="small">من 100</div></div>
+<div class="card"><div class="small">أعلى زخم يومي</div><div class="metric amber" id="topmove">—</div><div class="small" id="topname">لا توجد بيانات</div></div>
+</section>
+<div class="layout"><section>
+<div class="panel"><div class="panelhead"><h2>ماسح السوق</h2><span class="small" id="updated">بانتظار البيانات</span></div>
+<div class="controls"><input id="search" placeholder="ابحث عن رمز السهم"><select id="minscore"><option value="0">كل التقييمات</option><option value="60">التقييم ≥ 60</option><option value="70">التقييم ≥ 70</option><option value="80">التقييم ≥ 80</option><option value="90">التقييم ≥ 90</option></select><select id="sort"><option value="score">ترتيب: أعلى تقييم</option><option value="change">أعلى ارتفاع يومي</option><option value="rvol">أعلى حجم نسبي</option><option value="volume">أعلى حجم تداول</option></select></div>
+<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>السهم</th><th>السعر</th><th>التغير</th><th>RVOL</th><th>الحجم</th><th>التقييم</th><th>الإشارة</th></tr></thead><tbody id="rows"><tr><td colspan="7"><div class="empty">استورد ملف CSV أو حمّل البيانات التجريبية للبدء.</div></td></tr></tbody></table></div></div>
+<div class="panel"><div class="panelhead"><h2>منهجية التقييم</h2><span class="small">نسخة أولية قابلة للمعايرة</span></div>
+<div class="signal"><span>الزخم اليومي وتسارع الحركة</span><b>25 نقطة</b></div><div class="signal"><span>الحجم النسبي RVOL</span><b>20 نقطة</b></div><div class="signal"><span>قوة الإغلاق / الاختراق</span><b>15 نقطة</b></div><div class="signal"><span>ضغط الشراء مقابل البيع</span><b>15 نقطة</b></div><div class="signal"><span>محفز الأخبار</span><b>15 نقطة</b></div><div class="signal"><span>تغير الحجم / تدفق السيولة</span><b>10 نقاط</b></div>
+<div class="note">البيانات الحية تعتمد على صلاحية اشتراك مزود البيانات. نسبة الحجم هنا مقارنة بحجم الجلسة السابقة وليست RVOL زمنياً مضبوطاً. لا تتوفر في لقطة السوق وحدها بيانات كافية لإثبات ضغط الشراء أو محفز الأخبار؛ لذلك لا تعتبر الدرجة توصية أو توقعاً مضموناً.</div></div>
+</section>
+<aside>
+<div class="panel"><div class="panelhead"><h2>قائمة المراقبة</h2><span class="small">Top 5</span></div><div id="watch"><div class="empty">لا توجد نتائج بعد</div></div></div>
+<div class="panel"><div class="panelhead"><h2>قواعد الرصد</h2></div>
+<div class="signal"><span><i class="dot"></i>تسارع حجم التداول</span><b>RVOL ≥ 2</b></div>
+<div class="signal"><span><i class="dot"></i>زخم سعري إيجابي</span><b>تغير يومي موجب</b></div>
+<div class="signal"><span><i class="dot"></i>ضغط شراء تقديري</span><b>Buy/Sell ≥ 1.2</b></div>
+<div class="signal"><span><i class="dot"></i>محفز خبري</span><b>خبر حديث موثق</b></div>
+<div class="note">الأسهم منخفضة السعر قد تتضمن تلاعباً أو تذبذباً حاداً أو توقف تداول. راجع السبريد والسيولة والأخبار ومخاطر التخفيف قبل أي صفقة.</div></div>
+<div class="panel"><h2>تنبيهات النظام</h2><div class="signal"><span>التنفيذ</span><b class="green">يدوي فقط</b></div><div class="signal"><span>مصدر البيانات</span><b id="source">Massive API</b></div><div class="signal"><span>الأوامر الآلية</span><b>معطلة</b></div><div class="signal"><span>تغذية السوق الحية</span><b class="amber">غير موصولة</b></div></div>
+</aside></div>
+<div class="foot">تنبيه: تستخدم هذه النسخة لقطة سوق من Massive عند الضغط على فحص السوق الحقيقي. توفر البيانات والحقول وتوقيت الأسعار يخضع لخطة الاشتراك لدى المزود. لا تنفذ أوامر تداول ولا تقدم توصيات شراء. للحصول على ماسح شامل لحظي يجب ربط مزود بيانات مرخص للأسعار والتداول والأخبار، مع تحديد تغطية OTC/NYSE/Nasdaq وقيود الاشتراك. لا تعتبر الدرجة توصية شراء أو ضماناً للصعود.</div>
+</main>
+<script>
+let stocks=[];
+const $=id=>document.getElementById(id);
+function n(v){let x=Number(String(v??'').replace(/,/g,''));return Number.isFinite(x)?x:0}
+function score(s){
+ let momentum=Math.max(0,Math.min(25,(s.change/12)*25));
+ let rvol=Math.max(0,Math.min(20,((s.rvol-1)/4)*20));
+ let breakout=Math.max(0,Math.min(15,(s.rangePos/100)*15));
+ let flow=Math.max(0,Math.min(15,((s.buySell-0.7)/1.3)*15));
+ let news=Math.max(0,Math.min(15,s.newsScore/100*15));
+ let liquidity=Math.max(0,Math.min(10,(s.volume/1000000)*10));
+ return Math.round(momentum+rvol+breakout+flow+news+liquidity);
+}
+function signal(v){return v>=90?['اندفاع استثنائي','tag']:v>=80?['زخم قوي','tag']:v>=70?['مراقبة نشطة','tag warn']:v>=55?['إشارة ضعيفة','tag warn']:['غير مؤهل','tag bad']}
+function render(){
+ let q=$('search').value.toUpperCase(),min=+$('minscore').value,sort=$('sort').value;
+ let a=stocks.filter(s=>s.price>0&&s.price<4&&s.ticker.includes(q)).map(s=>({...s,score:score(s)})).filter(s=>s.score>=min);
+ a.sort((x,y)=>sort==='change'?y.change-x.change:sort==='rvol'?y.rvol-x.rvol:sort==='volume'?y.volume-x.volume:y.score-x.score);
+ $('count').textContent=a.length;$('strong').textContent=a.filter(x=>x.score>=80).length;
+ $('avg').textContent=a.length?Math.round(a.reduce((t,x)=>t+x.score,0)/a.length):'—';
+ let top=[...a].sort((x,y)=>y.change-x.change)[0];$('topmove').textContent=top?(top.change>0?'+':'')+top.change.toFixed(1)+'%':'—';$('topname').textContent=top?top.ticker:'لا توجد بيانات';
+ $('rows').innerHTML=a.length?a.map(s=>{let [lab,cl]=signal(s.score);return `<tr><td><span class="ticker">${s.ticker}</span><div class="company">${s.name||''}</div></td><td>$${s.price.toFixed(3)}</td><td class="${s.change>=0?'green':'red'}">${s.change>=0?'+':''}${s.change.toFixed(2)}%</td><td>${s.rvol.toFixed(1)}x</td><td>${s.volume.toLocaleString('en-US')}</td><td><b class="score">${s.score}</b><div class="bar"><i style="width:${s.score}%"></i></div></td><td><span class="${cl}">${lab}</span></td></tr>`}).join(''):'<tr><td colspan="7"><div class="empty">لا توجد أسهم تطابق الفلاتر.</div></td></tr>';
+ $('watch').innerHTML=a.slice(0,5).map(s=>`<div class="signal"><span><b class="ticker">${s.ticker}</b><div class="small">$${s.price.toFixed(3)} · ${s.change>=0?'+':''}${s.change.toFixed(1)}%</div></span><b class="score">${s.score}/100</b></div>`).join('')||'<div class="empty">لا توجد نتائج بعد</div>';
+}
+function loadSample(){
+ stocks=[
+ {ticker:'ABCD',name:'Sample BioTech',price:1.42,change:18.6,rvol:5.2,volume:4200000,rangePos:94,buySell:1.8,newsScore:85},
+ {ticker:'QWER',name:'Sample Energy',price:3.18,change:11.4,rvol:3.7,volume:2100000,rangePos:88,buySell:1.5,newsScore:70},
+ {ticker:'MNOP',name:'Sample Tech',price:0.86,change:7.8,rvol:2.4,volume:980000,rangePos:75,buySell:1.3,newsScore:45},
+ {ticker:'UVWX',name:'Sample Retail',price:2.64,change:4.1,rvol:1.4,volume:350000,rangePos:61,buySell:1.0,newsScore:20},
+ {ticker:'RISK',name:'Sample Microcap',price:0.31,change:26.2,rvol:8.1,volume:7600000,rangePos:97,buySell:2.0,newsScore:90}
+ ];
+ $('updated').textContent='بيانات تجريبية · ليست أسعاراً حقيقية';render();
+}
+$('sample').onclick=loadSample;
+async function scanLive(){
+ const b=$('live'); b.disabled=true; b.textContent='جارٍ فحص السوق…'; $('updated').textContent='جارٍ جلب لقطة السوق';
+ try{
+  const r=await fetch('/api/scan'); const data=await r.json(); if(!r.ok) throw new Error(data.error||'تعذر جلب البيانات');
+  stocks=data.tickers.map(t=>{const day=t.day||{},prev=t.prevDay||{};const price=Number(t.lastTrade?.p||day.c||0);const change=Number(t.todaysChangePerc??(prev.c&&price?((price-prev.c)/prev.c*100):0));const volume=Number(day.v||0);const rvol=Number(prev.v)>0?volume/Number(prev.v):0;const rangePos=Number(day.h)>Number(day.l)?((price-Number(day.l))/(Number(day.h)-Number(day.l)))*100:0;return {ticker:t.ticker||'',name:'',price,change,rvol,volume,rangePos,buySell:0,newsScore:0};}).filter(x=>x.ticker&&x.price>0&&x.price<4&&x.volume>0);
+  $('connection').textContent='● متصل بـ Massive · لقطة سوق'; $('connection').style.color='var(--green)'; $('updated').textContent='بيانات مزود السوق · '+new Date().toLocaleTimeString(); render();
+ }catch(e){$('connection').textContent='● تعذر الاتصال';$('updated').textContent=e.message;alert(e.message+'\nتحقق من مفتاح Massive وخطة البيانات في إعدادات Render.');}
+ finally{b.disabled=false;b.textContent='فحص السوق الحقيقي';}
+}
+$('live').onclick=scanLive;
+['search','minscore','sort'].forEach(id=>$(id).addEventListener('input',render));
+$('csv').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;let t=await f.text();let lines=t.trim().split(/\r?\n/);let heads=lines.shift().split(',').map(x=>x.trim().toLowerCase());
+ const aliases={ticker:['ticker','symbol'],name:['name','company'],price:['price','last'],change:['change_pct','change','percent_change'],rvol:['rvol','relative_volume'],volume:['volume','vol'],rangePos:['range_pos','breakout_score','close_range_pct'],buySell:['buy_sell_ratio','buy_sell'],newsScore:['news_score','news']};
+ const ix=k=>heads.findIndex(h=>aliases[k].includes(h));
+ stocks=lines.map(line=>{let c=line.split(',');let get=k=>ix(k)>=0?c[ix(k)]||'':'';return {ticker:String(get('ticker')).trim().toUpperCase(),name:get('name'),price:n(get('price')),change:n(get('change')),rvol:n(get('rvol')),volume:n(get('volume')),rangePos:n(get('rangePos')),buySell:n(get('buySell')),newsScore:n(get('newsScore'))}}).filter(s=>s.ticker&&s.price>0);
+ $('updated').textContent='تم الاستيراد: '+f.name;render();
+};
+$('export').onclick=()=>{let a=stocks.map(s=>({...s,score:score(s)})).filter(s=>s.price<4).sort((x,y)=>y.score-x.score);let csv='ticker,price,change,rvol,volume,buy_sell_ratio,news_score,score\n'+a.map(s=>[s.ticker,s.price,s.change,s.rvol,s.volume,s.buySell,s.newsScore,s.score].join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(blob),ael=document.createElement('a');ael.href=u;ael.download='explosive_hunter_scan.csv';ael.click();URL.revokeObjectURL(u)};
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+</body></html>
